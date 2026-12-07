@@ -18,5 +18,9 @@ try {
 } catch (PDOException $exception) {
     error_log('ChatApp database connection failed: ' . $exception->getMessage());
     http_response_code(500);
+    if (in_array(basename($_SERVER['SCRIPT_NAME'] ?? ''), ['send_message.php', 'get_messages.php', 'media.php'], true)) {
+        header('Content-Type: application/json; charset=utf-8');
+        exit(json_encode(['error' => 'Impossible de joindre la base de données.']));
+    }
     exit('Impossible de joindre la base de données. Vérifiez la configuration.');
 }

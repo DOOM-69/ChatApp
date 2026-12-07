@@ -20,6 +20,15 @@ try {
          LIMIT 100'
     );
     $messages = array_reverse($statement->fetchAll());
+    foreach ($messages as &$message) {
+        if ($message['media_path'] !== null) {
+            $message['media_url'] = 'media.php?id=' . (int) $message['id'];
+        } else {
+            $message['media_url'] = null;
+        }
+        unset($message['media_path']);
+    }
+    unset($message);
     echo json_encode(['messages' => $messages], JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE);
 } catch (PDOException $exception) {
     error_log('ChatApp message fetch failed: ' . $exception->getMessage());

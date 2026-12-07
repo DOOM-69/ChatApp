@@ -28,17 +28,17 @@
             item.appendChild(body);
         }
 
-        if (message.media_path && message.media_type === 'image') {
+        if (message.media_url && message.media_type === 'image') {
             const image = document.createElement('img');
             image.className = 'message-media';
-            image.src = message.media_path;
+            image.src = message.media_url;
             image.alt = 'Photo envoyée dans la conversation';
             image.loading = 'lazy';
             item.appendChild(image);
         } else if (message.media_path && message.media_type === 'video') {
             const video = document.createElement('video');
             video.className = 'message-media';
-            video.src = message.media_path;
+            video.src = message.media_url;
             video.controls = true;
             video.preload = 'metadata';
             video.setAttribute('aria-label', 'Vidéo envoyée dans la conversation');

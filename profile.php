@@ -11,9 +11,8 @@ if (!$user) {
     exit;
 }
 $profilePic = (string) ($user['profile_pic'] ?? '');
-if (!preg_match('#^uploads/profiles/[a-f0-9]{32}\.(jpg|png|gif|webp)$#i', $profilePic)) {
-    $profilePic = 'assets/default-profile.svg';
-}
+$isUploadedProfile = preg_match('#^uploads/(?:profiles/)?[A-Za-z0-9_-][A-Za-z0-9._-]*\.(?:jpe?g|png|gif|webp)$#i', $profilePic) === 1;
+$profileUrl = $isUploadedProfile ? 'media.php?profile=1' : 'assets/default-profile.svg';
 ?>
 <!DOCTYPE html>
 <html lang="fr">
@@ -36,7 +35,7 @@ if (!preg_match('#^uploads/profiles/[a-f0-9]{32}\.(jpg|png|gif|webp)$#i', $profi
     </nav>
     <main class="profile-container">
         <h1>Profil de <?= htmlspecialchars($user['username'], ENT_QUOTES, 'UTF-8') ?></h1>
-        <div class="profile-pic"><img src="<?= htmlspecialchars($profilePic, ENT_QUOTES, 'UTF-8') ?>" alt="Photo de profil"></div>
+        <div class="profile-pic"><img src="<?= htmlspecialchars($profileUrl, ENT_QUOTES, 'UTF-8') ?>" alt="Photo de profil"></div>
         <form action="update_profile.php" method="POST" enctype="multipart/form-data">
             <input type="hidden" name="csrf_token" value="<?= htmlspecialchars(csrf_token(), ENT_QUOTES, 'UTF-8') ?>">
             <label for="profile_pic">Changer la photo (5 Mo max.)</label>
