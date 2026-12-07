@@ -11,7 +11,7 @@ ChatHub est une application PHP/MySQL avec un fil social (publications texte, ph
 ## Installation locale
 
 1. Pour une nouvelle installation, importez `schema.sql` (le script crée la base `chat_app`). Pour une base déjà utilisée, sauvegardez-la puis exécutez une seule fois `migrate_social.sql` avant de déployer le nouveau code. Cette migration conserve les messages existants dans une discussion générale.
-2. Configurez les variables d’environnement `DB_HOST`, `DB_NAME`, `DB_USER` et `DB_PASSWORD`. `.env.example` montre les noms attendus ; PHP ne charge pas automatiquement ce fichier.
+2. Configurez les variables d’environnement `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER` et `DB_PASSWORD`. `DB_PORT` vaut `3306` par défaut. `.env.example` montre les noms attendus ; PHP ne charge pas automatiquement ce fichier.
 3. Autorisez le compte du serveur web à créer des dossiers sous `uploads/`.
 4. Vérifiez dans la configuration PHP que `file_uploads` est activé et que `upload_max_filesize` et `post_max_size` permettent au moins 26 Mo.
 5. Démarrez le serveur depuis la racine du projet avec `php -S 127.0.0.1:8000`, puis ouvrez http://127.0.0.1:8000.

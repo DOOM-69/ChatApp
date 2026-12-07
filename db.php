@@ -1,12 +1,13 @@
 <?php
 $host = getenv('DB_HOST') ?: '127.0.0.1';
+$port = getenv('DB_PORT') ?: '3306';
 $database = getenv('DB_NAME') ?: 'chat_app';
 $user = getenv('DB_USER') ?: 'root';
 $password = getenv('DB_PASSWORD') ?: '';
 
 try {
     $pdo = new PDO(
-        "mysql:host={$host};dbname={$database};charset=utf8mb4",
+        "mysql:host={$host};port={$port};dbname={$database};charset=utf8mb4",
         $user,
         $password,
         [
