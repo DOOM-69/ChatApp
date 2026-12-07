@@ -1,53 +1,40 @@
 <?php
-session_start();
-if (!isset($_SESSION['user_id'])) {
-    header("Location: login.php");
-    exit();
-}
+require 'security.php';
+require_login();
 ?>
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <title>Chat Dynamique</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Messages — ChatHub</title>
     <link rel="stylesheet" href="style.css">
 </head>
-<body> 
-  <div class="hub-container">   
-<!-- Menu de navigation -->
-        <nav class="sidebar">
-            <h2>ChatHub</h2>
-            <ul>
-                <li><a href="dashboard.php">Accueil</a></li>
-                <li><a href="chat.php">Messages</a></li>
-                <li><a href="profile.php">Profil</a></li>
-                <li><a href="logout.php">Déconnexion</a></li>
-            </ul>
-        </nav>
-    <div class="chat-container">
-      
-
-        <h2>Chat de <?php echo htmlspecialchars($_SESSION['username']); ?>
-            <a href="logout.php" class="logout-btn">Déconnexion</a>
-        </h2>
-
-        <!-- Zone d'affichage des messages -->
-        <div id="chat-box" class="chat-box">
-            <!-- Les messages s'afficheront ici dynamiquement -->
-        </div>
-
-        <!-- Formulaire d'envoi de messages -->
-        <form id="message-form">
-            <input type="text" id="message" placeholder="Tapez votre message..." required>
-            <button type="submit">Envoyer</button>
+<body>
+<div class="hub-container">
+    <nav class="sidebar" aria-label="Navigation principale">
+        <h2>ChatHub</h2>
+        <ul>
+            <li><a href="dashboard.php">Accueil</a></li>
+            <li><a href="chat.php" aria-current="page">Messages</a></li>
+            <li><a href="profile.php">Profil</a></li>
+            <li><a href="logout.php">Déconnexion</a></li>
+        </ul>
+    </nav>
+    <main class="chat-container">
+        <h1>Chat de <?= htmlspecialchars($_SESSION['username'] ?? '', ENT_QUOTES, 'UTF-8') ?></h1>
+        <div id="chat-status" class="status" role="status" aria-live="polite"></div>
+        <div id="chat-box" class="chat-box" aria-live="polite"></div>
+        <form id="message-form" class="message-form" enctype="multipart/form-data">
+            <input type="hidden" name="csrf_token" value="<?= htmlspecialchars(csrf_token(), ENT_QUOTES, 'UTF-8') ?>">
+            <label class="sr-only" for="message">Message</label>
+            <textarea id="message" name="content" maxlength="2000" rows="2" placeholder="Écrivez un message…"></textarea>
+            <label class="file-picker" for="media">Photo ou vidéo (25 Mo max.)</label>
+            <input id="media" name="media" type="file" accept="image/jpeg,image/png,image/gif,image/webp,video/mp4,video/webm,video/quicktime">
+            <button id="send-button" type="submit">Envoyer</button>
         </form>
-    </div>
-</div> 
-    <script src="script.js"></script>
-
-    <script src="chat.js"></script>
-
+    </main>
+</div>
+<script src="chat.js" defer></script>
 </body>
-
 </html>
