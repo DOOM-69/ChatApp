@@ -1,6 +1,6 @@
 # ChatHub
 
-Application de chat PHP et MySQL avec comptes utilisateurs, messages texte et pièces jointes photo/vidéo.
+ChatHub est une application PHP/MySQL avec un fil social (publications texte, photos, vidéos et commentaires) et des discussions privées ou de groupe.
 
 ## Prérequis
 
@@ -10,13 +10,21 @@ Application de chat PHP et MySQL avec comptes utilisateurs, messages texte et pi
 
 ## Installation locale
 
-1. Créez une base de données et importez `schema.sql` (le script crée la base `chat_app`).
+1. Pour une nouvelle installation, importez `schema.sql` (le script crée la base `chat_app`). Pour une base déjà utilisée, sauvegardez-la puis exécutez une seule fois `migrate_social.sql` avant de déployer le nouveau code. Cette migration conserve les messages existants dans une discussion générale.
 2. Configurez les variables d’environnement `DB_HOST`, `DB_NAME`, `DB_USER` et `DB_PASSWORD`. `.env.example` montre les noms attendus ; PHP ne charge pas automatiquement ce fichier.
 3. Autorisez le compte du serveur web à créer des dossiers sous `uploads/`.
 4. Vérifiez dans la configuration PHP que `file_uploads` est activé et que `upload_max_filesize` et `post_max_size` permettent au moins 26 Mo.
 5. Démarrez le serveur depuis la racine du projet avec `php -S 127.0.0.1:8000`, puis ouvrez http://127.0.0.1:8000.
 
 Créez un compte depuis la page d’inscription. Pour un déploiement public, utilisez un compte MySQL dédié, HTTPS et un serveur de production plutôt que le serveur PHP intégré.
+
+## Fil social et commentaires
+
+Les membres connectés peuvent publier du texte seul, une photo ou une vidéo accompagnée d’une légende. Les autres membres peuvent ajouter une note ou un commentaire sous une publication. Le fil affiche les 50 publications les plus récentes. Les fichiers sont validés côté serveur et stockés dans `uploads/posts/`.
+
+## Discussions privées et groupes
+
+La page Messages permet de démarrer une discussion privée avec un membre, ou de créer un groupe avec au moins deux autres membres. Seuls les membres d’une conversation peuvent lire ses messages et ses médias. Les messages peuvent inclure une photo ou une vidéo.
 
 ## Médias dans le chat
 

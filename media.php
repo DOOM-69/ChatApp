@@ -22,9 +22,27 @@ if (isset($_GET['profile']) && $_GET['profile'] === '1') {
         media_not_found();
     }
     $relativePath = $profilePic;
+} elseif (isset($_GET['post']) && ctype_digit((string) $_GET['post'])) {
+    $statement = $pdo->prepare('SELECT media_path, media_type FROM posts WHERE id = ?');
+    $statement->execute([(int) $_GET['post']]);
+    $post = $statement->fetch();
+    if (!$post || !is_string($post['media_path'])) media_not_found();
+    $relativePath = $post['media_path'];
+    $mimeByExtension = [
+        'jpg' => 'image/jpeg', 'png' => 'image/png', 'gif' => 'image/gif', 'webp' => 'image/webp',
+        'mp4' => 'video/mp4', 'webm' => 'video/webm', 'mov' => 'video/quicktime',
+    ];
+    if (!preg_match('#^uploads/posts/[a-f0-9]{32}\\.(jpg|png|gif|webp|mp4|webm|mov)$#i', $relativePath, $matches)) media_not_found();
+    $mime = $mimeByExtension[strtolower($matches[1])];
+    if (($post['media_type'] === 'image' && strpos($mime, 'image/') !== 0)
+        || ($post['media_type'] === 'video' && strpos($mime, 'video/') !== 0)) media_not_found();
 } elseif (isset($_GET['id']) && ctype_digit((string) $_GET['id'])) {
-    $statement = $pdo->prepare('SELECT media_path, media_type FROM messages WHERE id = ?');
-    $statement->execute([(int) $_GET['id']]);
+    $statement = $pdo->prepare(
+        'SELECT m.media_path, m.media_type FROM messages m
+         INNER JOIN conversation_members cm ON cm.conversation_id = m.conversation_id
+         WHERE m.id = ? AND cm.user_id = ?'
+    );
+    $statement->execute([(int) $_GET['id'], $_SESSION['user_id']]);
     $media = $statement->fetch();
     if (!$media || !is_string($media['media_path'])) {
         media_not_found();
